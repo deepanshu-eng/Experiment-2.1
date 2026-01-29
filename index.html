@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Character Counter</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b2a4a, #050914);
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      position: relative;
+      width: 420px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 18px;
+      resize: none;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 18px;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    textarea::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .counter {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .counter.limit {
+      color: #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <textarea
+      id="message"
+      maxlength="150"
+      placeholder="Type your message..."
+    ></textarea>
+    <div id="counter" class="counter">0 / 150</div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const max = 150;
+
+    textarea.addEventListener("input", () => {
+      const len = textarea.value.length;
+      counter.textContent = `${len} / ${max}`;
+
+      counter.classList.toggle("limit", len === max);
+    });
+  </script>
+
+</body>
+</html>
